@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ILOVE POY</title>
+
+<style>
+    body{
+        margin:0;
+        overflow:hidden;
+        background:radial-gradient(circle, #111 0%, #000 100%);
+    }
+
+    canvas{
+        display:block;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+const text = "ILOVE POY";
+const total = 140;
+
+let move = 0;
+
+// =========================
+// รูปกลาง
+// =========================
+const centerImg = new Image();
+centerImg.crossOrigin = "anonymous";
+
+centerImg.src = "https://scontent.fbkk5-8.fna.fbcdn.net/v/t1.15752-9/702132640_2010648843159918_8896524577255639174_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=0024fc&_nc_ohc=vgiprnrciIMQ7kNvwHE9Lz4&_nc_oc=Adpt5RkRHTuxzChWdbjiHrEYKHYL2KFmakgXftaFhEkg4UHJXyysKNACIdljKLgCUeY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-8.fna&_nc_ss=7a22e&oh=03_Q7cD5QH744o_7ybTnMWbPiFXouwsUYH2LOIdQ4xuL6PRzX3r4g&oe=6A33AEFA";
+
+// =========================
+// รูปซ้ายในหัวใจ
+// =========================
+const leftImg = new Image();
+leftImg.crossOrigin = "anonymous";
+
+leftImg.src = "https://scontent.fbkk5-8.fna.fbcdn.net/v/t1.15752-9/672962296_1517192623179503_6555296683768521389_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=0024fc&_nc_ohc=bFx6qDCPwewQ7kNvwF-aOFW&_nc_oc=AdqV65D_kKErF1B_5NsS5DDRSIwV7axE3xwDE4F9MQxjKlgqhnNsgqg1gtmnlJ5NMjE&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-8.fna&_nc_ss=7a22e&oh=03_Q7cD5QH_aoUSK_WJGm4ZwFf1TjOWf-x57byly08TtE6zMbuqAw&oe=6A33D4DD";
+
+// =========================
+// รูปขวาในหัวใจ
+// =========================
+const rightImg = new Image();
+rightImg.crossOrigin = "anonymous";
+
+rightImg.src = "https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.15752-9/696259149_1302664561955943_9218145662906277710_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=107&ccb=1-7&_nc_sid=0024fc&_nc_ohc=erFvZHX6dvAQ7kNvwGPcpr7&_nc_oc=Ado8EPPnh5skr48iEeNuJ4UDMM2z6cibscriTAR0WSUB_0NZD2LAQaUDDKNcS8k6Z-o&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_ss=7a22e&oh=03_Q7cD5QHooyts8d6q3VajI38Mn_LSiqzesh1vbjqMDIreuFeDyg&oe=6A33DFE9";
+
+// =========================
+// รูปซ้ายนอกหัวใจ
+// =========================
+const outerLeftImg = new Image();
+outerLeftImg.crossOrigin = "anonymous";
+
+outerLeftImg.src = "https://scontent.fbkk5-3.fna.fbcdn.net/v/t1.15752-9/695753440_883248324787013_8873902832390651513_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=0024fc&_nc_ohc=L_yxfWEGrXUQ7kNvwHCtmyG&_nc_oc=AdpAVhjEA7AHT9iy5Js9jGA9wZjwWSiOtNLMsZXg8p87Et_p1oChulhIvs5j62mGVVg&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-3.fna&_nc_ss=7a22e&oh=03_Q7cD5QEUIPNtL81ZrU5ZOcyVAxW-qeOPNSsYiTnHDJFmuS4u9Q&oe=6A33BDAA";
+
+// =========================
+// รูปขวานอกหัวใจ
+// =========================
+const outerRightImg = new Image();
+outerRightImg.crossOrigin = "anonymous";
+
+outerRightImg.src = "https://scontent.fbkk5-3.fna.fbcdn.net/v/t1.15752-9/696332808_1636003964332508_6456330372584094867_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=0024fc&_nc_ohc=z1HePEVCNpAQ7kNvwE-Hwj5&_nc_oc=AdqhRI3V62QkQkFBpPCqnKXlsQWTVJkU8to344PJ90NgK6XQvPcjd1XV1rL4cHZaIOw&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-3.fna&_nc_ss=7a22e&oh=03_Q7cD5QFCqkhY6ji-2-z14hT0vkz73F_63_LOapZMXI9f2JVjAg&oe=6A33DE64";
+
+// =========================// รูปเพิ่มรอบหัวใจ
+// =========================
+const extraImgs = [];
+const extraImgSources = [
+    "https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.15752-9/670580021_1133419748984213_6685905584164243069_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=104&ccb=1-7&_nc_sid=0024fc&_nc_ohc=Mr4FxldTNmIQ7kNvwEk9lZA&_nc_oc=AdoD9uV_ryAf_lJ75KhQAap5xTf9HBE008uWTT5NG2m_7Muj6i-3Bt2Shb14d83bgKE&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_ss=7a22e&oh=03_Q7cD5QFVv1-sg6SP96V-UjVtBnSc-La5EJ98tax20gE8j3mkoA&oe=6A33CBD8",
+    "https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.15752-9/700123842_3999497523682740_7381691945950227725_n.jpg?stp=dst-jpg_s640x640_tt6&_nc_cat=100&ccb=1-7&_nc_sid=0024fc&_nc_ohc=iTqT_6kEKEAQ7kNvwGxrdoR&_nc_oc=AdotnDlz0E9jqGhZ7Is6OSXbkrzZW6oQVwjpcTLB6F5Z6017Cf33hkK2Gr2D0VHt8KI&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_ss=7a22e&oh=03_Q7cD5QFxtPejAzdmdDh02P5zE3jfeyh9x7XG-U0GDFC8wRba8A&oe=6A33AC6D",
+    "https://scontent.fbkk5-4.fna.fbcdn.net/v/t1.15752-9/703074689_1507263761074890_8712737023112765612_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=110&ccb=1-7&_nc_sid=0024fc&_nc_ohc=FpjBtSXGqC8Q7kNvwG3DZOO&_nc_oc=Adpy2U9e_tec1B5o2c6PVZ0jbQK0FzrpIihX9h_DXHlmXta86H3B4Ez0ifjdMEe3iTs&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-4.fna&_nc_ss=7a22e&oh=03_Q7cD5QFtcqTjtVGDjbi-r9Nb7_yBVpX62o6bx5LHaAls4b6DsQ&oe=6A33D096",
+    "https://scontent.fbkk5-4.fna.fbcdn.net/v/t1.15752-9/702239873_1610756463363480_1802469670837761637_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=103&ccb=1-7&_nc_sid=0024fc&_nc_ohc=drojbGsHIhEQ7kNvwFicELC&_nc_oc=AdpK--8g2y7Vcqr6Hf58ehipxJZ1hwUyQ0y-KsTJaJk2ImMm21kbuRTNhqb52c7L8Pg&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-4.fna&_nc_ss=7a22e&oh=03_Q7cD5QEn3Xke5pjh10Zed7sONEJ1fC_bTTJoVlBdxlpvcfFRmg&oe=6A33D540",
+    "https://scontent.fbkk5-1.fna.fbcdn.net/v/t1.15752-9/701755479_978291854915684_1102779274684088128_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=109&ccb=1-7&_nc_sid=0024fc&_nc_ohc=NWZ-qPqf0JgQ7kNvwGcFa2n&_nc_oc=Adp3w2wZx5Dk-x5xQxysTP3Xfe2G91q4J0yjE1BaCt2sGwRkFkXD8RGjGT0jZ1oGDC4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-1.fna&_nc_ss=7a22e&oh=03_Q7cD5QF01LzKBV3uWSYoEwUGWit01UhD9eaWcdd1qvzxAbHktQ&oe=6A33AC1C",
+    "https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.15752-9/700266362_1972539570018059_6776901603731212664_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=107&ccb=1-7&_nc_sid=0024fc&_nc_ohc=aZF9xlQOKiYQ7kNvwGgsvPm&_nc_oc=AdoT-nEFjHhQhTekSr3nZYCcWb2Ysu1-OQ5RmyZdlU0otEP2FBtkqsTCfHwaUcGIUcA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_ss=7a22e&oh=03_Q7cD5QHNIbA95Kud31W233offMcON_9hoQuF5cHIxZr2pnFTIQ&oe=6A33CFF5"
+];
+
+for (const src of extraImgSources) {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = src;
+    extraImgs.push(img);
+}
+
+const extraImgPositions = [
+    { x: -330, y: -35, radius: 45 },
+    { x: -185, y: 195, radius: 45 },
+    { x: 0, y: 270, radius: 45 },
+    { x: 185, y: 195, radius: 45 },
+    { x: 330, y: -35, radius: 45 },
+    { x: 0, y: -310, radius: 85 }
+];
+
+// =========================// วาดรูปวงกลม
+// =========================
+function drawCircleImage(img, x, y, radius){
+
+    ctx.save();
+
+    ctx.shadowColor = "#ff69b4";
+    ctx.shadowBlur = 20;
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+
+    ctx.drawImage(
+        img,
+        x - radius,
+        y - radius,
+        radius * 2,
+        radius * 2
+    );
+
+    ctx.restore();
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#ff69b4";
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+// =========================
+// Animation
+// =========================
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.save();
+
+    ctx.translate(canvas.width/2, canvas.height/2);
+
+    // ===== รูปกลาง =====
+    if(centerImg.complete){
+
+        const glow = ctx.createRadialGradient(
+            0,0,50,
+            0,0,220
+        );
+
+        glow.addColorStop(0,"rgba(255,105,180,0.45)");
+        glow.addColorStop(1,"rgba(255,105,180,0)");
+
+        ctx.fillStyle = glow;
+
+        ctx.beginPath();
+        ctx.arc(0,0,200,0,Math.PI*2);
+        ctx.fill();
+
+        drawCircleImage(centerImg, 0, 0, 150);
+    }
+
+    // ===== รูปซ้ายในหัวใจ =====
+    if(leftImg.complete){
+
+        ctx.save();
+
+        ctx.globalAlpha = 0.55;
+
+        drawCircleImage(leftImg, -160, -185, 70);
+
+        ctx.restore();
+    }
+
+    // ===== รูปขวาในหัวใจ =====
+    if(rightImg.complete){
+
+        ctx.save();
+
+        ctx.globalAlpha = 0.55;
+
+        drawCircleImage(rightImg, 160, -185, 70);
+
+        ctx.restore();
+    }
+
+    // ===== รูปซ้ายนอกหัวใจ =====
+    if(outerLeftImg.complete){
+
+        ctx.save();
+
+        ctx.globalAlpha = 0.75;
+
+        drawCircleImage(
+            outerLeftImg,
+            -420,
+            20,
+            55
+        );
+
+        ctx.restore();
+    }
+
+    // ===== รูปขวานอกหัวใจ =====
+    if(outerRightImg.complete){
+
+        ctx.save();
+
+        ctx.globalAlpha = 0.75;
+
+        drawCircleImage(
+            outerRightImg,
+            420,
+            20,
+            55
+        );
+
+        ctx.restore();
+    }
+
+    // ===== รูปเพิ่มรอบหัวใจ =====
+    for (let i = 0; i < extraImgs.length; i++) {
+        const img = extraImgs[i];
+        const pos = extraImgPositions[i];
+
+        if (img.complete) {
+            ctx.save();
+            ctx.globalAlpha = 0.75;
+            drawCircleImage(img, pos.x, pos.y, pos.radius);
+            ctx.restore();
+        }
+    }
+
+    // ===== หัวใจข้อความ =====
+    move += 0.0002;
+
+    for(let i = 0; i < total; i++){
+
+        const t = (i / total) + move;
+
+        const angle = t * Math.PI * 2;
+
+        const x =
+            16 * Math.pow(Math.sin(angle),3);
+
+        const y =
+            13 * Math.cos(angle)
+            - 5 * Math.cos(2*angle)
+            - 2 * Math.cos(3*angle)
+            - Math.cos(4*angle);
+
+        const scale = 23;
+
+        ctx.fillStyle = "#ff69b4";
+
+        ctx.shadowColor = "#ff69b4";
+        ctx.shadowBlur = 18;
+
+        ctx.font = "bold 12px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            text,
+            x * scale,
+            -y * scale
+        );
+    }
+
+    ctx.restore();
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
